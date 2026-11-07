@@ -25,6 +25,12 @@ export interface ManagedProperty {
   lastUpdatedAt: string;
 }
 
+export interface LandlordPropertyDraft extends LandlordPropertyUpdate {
+  propertyId: string;
+  status: "draft";
+  createdAt: string;
+}
+
 export interface LandlordRoom {
   id: string;
   propertyId: Property["id"];
