@@ -1,0 +1,126 @@
+import { properties } from "@/data/properties";
+import type {
+  LandlordProfile,
+  LandlordReservation,
+  LandlordRoom,
+  ManagedProperty,
+  PropertyImage,
+} from "../types";
+
+export const mockLandlordProfile: LandlordProfile = {
+  id: "landlord-1",
+  firstName: "Mara",
+  lastName: "Santos",
+  email: "mara.santos@example.com",
+  mobileNumber: "+63 917 555 0142",
+  businessName: "Santos Boarding Homes",
+  verificationStatus: "approved",
+  createdAt: "2025-08-14",
+};
+
+export const mockManagedProperties: ManagedProperty[] = properties.map((property, index) => ({
+  propertyId: property.id,
+  status: index === 1 ? "pending-review" : index === 2 ? "draft" : index === 3 ? "rejected" : "approved",
+  submittedAt: index === 2 ? undefined : "2026-10-18",
+  reviewedAt: index === 1 || index === 2 ? undefined : "2026-10-20",
+  rejectionReason: index === 3 ? "Please add clearer photos of the shared facilities." : undefined,
+  lastUpdatedAt: "2026-10-24",
+}));
+
+export const mockLandlordRooms: LandlordRoom[] = properties.flatMap((property) =>
+  property.rooms.map((room) => ({
+    id: room.id,
+    propertyId: property.id,
+    name: room.name,
+    type: room.type,
+    monthlyPrice: room.price,
+    capacity: room.capacity,
+    occupiedUnits: Math.max(room.capacity - room.availableUnits, 0),
+    availableUnits: room.availableUnits,
+    genderPolicy: room.genderPolicy,
+    furnished: room.furnished,
+    status: room.availableUnits === 0 ? "full" : "available",
+    amenities: room.furnished ? ["Bed and storage", "Natural light"] : ["Ready for furnishing"],
+    updatedAt: "2026-10-24",
+  })),
+);
+
+export const mockPropertyImages: PropertyImage[] = properties.flatMap((property) =>
+  property.images.map((src, index) => ({
+    id: `${property.id}-image-${index + 1}`,
+    propertyId: property.id,
+    src,
+    alt: `${property.name} accommodation photo ${index + 1}`,
+    isPrimary: index === 0,
+    sortOrder: index,
+  })),
+);
+
+export const mockLandlordReservations: LandlordReservation[] = [
+  {
+    id: "landlord-reservation-1001",
+    reference: "SLG-LR-1001",
+    propertyId: "p-1",
+    roomId: "r-1",
+    tenantName: "Mika Reyes",
+    tenantEmail: "mika.reyes@example.com",
+    tenantMobileNumber: "+63 917 123 4567",
+    moveInDate: "2026-12-01",
+    occupants: 1,
+    monthlyPrice: 12500,
+    message: "I am relocating to BGC for work and would like to view the room.",
+    requestedAt: "2026-11-02",
+    status: "pending",
+  },
+  {
+    id: "landlord-reservation-1002",
+    reference: "SLG-LR-1002",
+    propertyId: "p-2",
+    roomId: "r-4",
+    tenantName: "Carlo Dela Cruz",
+    tenantEmail: "carlo.delacruz@example.com",
+    tenantMobileNumber: "+63 905 222 1188",
+    moveInDate: "2026-11-15",
+    occupants: 1,
+    monthlyPrice: 5500,
+    message: "I am looking for an affordable bedspace near BGC.",
+    requestedAt: "2026-10-28",
+    status: "approved",
+    landlordResponse: "Your request has been approved for a viewing.",
+    respondedAt: "2026-10-29",
+  },
+  {
+    id: "landlord-reservation-1003",
+    reference: "SLG-LR-1003",
+    propertyId: "p-3",
+    roomId: "r-5",
+    tenantName: "Ana Lim",
+    tenantEmail: "ana.lim@example.com",
+    tenantMobileNumber: "+63 918 444 3399",
+    moveInDate: "2026-12-10",
+    occupants: 1,
+    monthlyPrice: 4200,
+    message: "Is the bedspace still available for December?",
+    requestedAt: "2026-10-20",
+    status: "declined",
+    landlordResponse: "This room is currently reserved for another applicant.",
+    respondedAt: "2026-10-21",
+  },
+  {
+    id: "landlord-reservation-1004",
+    reference: "SLG-LR-1004",
+    propertyId: "p-4",
+    roomId: "r-6",
+    tenantName: "Jessa Tan",
+    tenantEmail: "jessa.tan@example.com",
+    tenantMobileNumber: "+63 916 777 2255",
+    moveInDate: "2026-11-20",
+    occupants: 1,
+    monthlyPrice: 7000,
+    message: "I am no longer moving to Taguig and would like to withdraw my request.",
+    requestedAt: "2026-10-16",
+    status: "cancelled",
+    landlordResponse: "The tenant cancelled this request.",
+    respondedAt: "2026-10-17",
+  },
+];
