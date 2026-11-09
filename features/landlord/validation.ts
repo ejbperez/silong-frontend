@@ -17,6 +17,8 @@ export function validateLandlordProperty(values: LandlordPropertyUpdate): Landlo
   if (!values.description.trim()) errors.description = "Add a short property description.";
   if (!Number.isFinite(values.monthlyFrom) || values.monthlyFrom <= 0) errors.monthlyFrom = "Enter a valid monthly price.";
   if (values.amenities.length === 0) errors.amenities = "Add at least one amenity.";
+  if (values.latitude !== undefined && (values.latitude < -90 || values.latitude > 90)) errors.latitude = "Enter a valid latitude.";
+  if (values.longitude !== undefined && (values.longitude < -180 || values.longitude > 180)) errors.longitude = "Enter a valid longitude.";
   return errors;
 }
 

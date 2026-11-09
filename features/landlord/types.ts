@@ -89,6 +89,9 @@ export interface LandlordPropertyUpdate {
   monthlyFrom: number;
   amenities: string[];
   houseRules: string[];
+  latitude?: number;
+  longitude?: number;
+  locationAccuracy?: number;
 }
 
 export interface LandlordRoomUpdate {
