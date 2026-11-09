@@ -36,6 +36,8 @@ export interface Property {
   distanceLabel: string;
   amenities: string[];
   houseRules: string[];
+  latitude?: number;
+  longitude?: number;
   landlord: Landlord;
   rooms: Room[];
 }
