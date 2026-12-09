@@ -1,5 +1,7 @@
-export type RoomType = "Private room" | "Shared room" | "Bedspace";
+export type RoomType = "Private room" | "Shared room" | "Bedspace" | "Studio unit" | "One-bedroom unit";
 export type GenderPolicy = "Any gender" | "Female only" | "Male only";
+export type BathroomType = "Private bathroom" | "Shared bathroom";
+export type UtilityInclusion = "Water included" | "Electricity included" | "Internet included";
 
 export interface Landlord {
   name: string;
@@ -17,6 +19,11 @@ export interface Room {
   availableUnits: number;
   genderPolicy: GenderPolicy;
   furnished: boolean;
+  floorAreaSqm?: number;
+  bedCount?: number;
+  bathroom?: BathroomType;
+  airConditioned?: boolean;
+  utilityInclusions?: UtilityInclusion[];
   description: string;
 }
 

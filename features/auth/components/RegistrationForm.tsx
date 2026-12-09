@@ -10,7 +10,7 @@ import { validateRegistration, type FieldErrors } from "../validation";
 
 const initialValues: RegistrationData = { firstName: "", lastName: "", email: "", mobileNumber: "", password: "", confirmPassword: "", acceptedTerms: false };
 
-export function RegistrationForm({ role }: { role: Exclude<UserRole, "admin"> }) {
+export function RegistrationForm({ role }: { role: Exclude<UserRole, "superadmin"> }) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [feedback, setFeedback] = useState("");

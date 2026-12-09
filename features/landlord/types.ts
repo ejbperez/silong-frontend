@@ -1,4 +1,4 @@
-import type { GenderPolicy, Property, RoomType } from "@/types/property";
+import type { BathroomType, GenderPolicy, Property, RoomType, UtilityInclusion } from "@/types/property";
 
 export type LandlordVerificationStatus = "draft" | "pending-review" | "approved" | "rejected";
 export type LandlordRoomStatus = "available" | "full" | "unavailable";
@@ -42,6 +42,12 @@ export interface LandlordRoom {
   availableUnits: number;
   genderPolicy: GenderPolicy;
   furnished: boolean;
+  floorAreaSqm: number;
+  bedCount: number;
+  bathroom: BathroomType;
+  airConditioned: boolean;
+  utilityInclusions: UtilityInclusion[];
+  description: string;
   status: LandlordRoomStatus;
   amenities: string[];
   updatedAt: string;
@@ -54,6 +60,13 @@ export interface PropertyImage {
   alt: string;
   isPrimary: boolean;
   sortOrder: number;
+}
+
+export interface LandlordImageDraft extends PropertyImage {
+  roomId?: string;
+  fileName?: string;
+  fileSize?: number;
+  isTemporary: boolean;
 }
 
 export interface LandlordReservation {
@@ -103,6 +116,12 @@ export interface LandlordRoomUpdate {
   genderPolicy: GenderPolicy;
   furnished: boolean;
   amenities: string[];
+  floorAreaSqm: number;
+  bedCount: number;
+  bathroom: BathroomType;
+  airConditioned: boolean;
+  utilityInclusions: UtilityInclusion[];
+  description: string;
 }
 
 export interface LandlordProfileUpdate {

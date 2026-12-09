@@ -1,0 +1,12 @@
+"use client";
+
+import Link from "next/link";
+import { Bell, List, SignOut, UserCircle, X } from "@phosphor-icons/react";
+import { Menu } from "@mantine/core";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { Logo } from "@/components/brand/Logo";
+import { useAuth } from "@/features/auth/AuthProvider";
+import { AdminSidebar } from "./AdminSidebar";
+
+export function AdminShell({ children }: { children: React.ReactNode }) { const [menuOpen, setMenuOpen] = useState(false); const pathname = usePathname(); const router = useRouter(); const { user, logout } = useAuth(); const section = pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " ") ?? "dashboard"; const title = section.charAt(0).toUpperCase() + section.slice(1); const initials = `${user?.firstName[0] ?? ""}${user?.lastName[0] ?? ""}`; function handleLogout() { logout(); router.replace("/login"); } return <div className="adminShell"><aside className="adminDesktopSidebar"><Logo /><AdminSidebar /></aside><div className="adminMain"><header className="adminHeader"><div className="adminHeaderTitle"><button type="button" className="adminMobileMenu" aria-label={menuOpen ? "Close admin navigation" : "Open admin navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={22} /> : <List size={22} />}</button><div><p className="adminBreadcrumb">Superadmin portal</p><h1>{title}</h1></div></div><div className="adminHeaderActions"><span className="adminDemoBadge">Demo mode</span><button type="button" className="adminIconButton" aria-label="Notifications"><Bell size={21} /></button><Menu shadow="md" width={220} position="bottom-end"><Menu.Target><button type="button" className="adminProfileButton" aria-label="Open superadmin profile menu"><span className="adminAvatar">{initials}</span><span className="adminProfileName">{user?.firstName} {user?.lastName}</span></button></Menu.Target><Menu.Dropdown><Menu.Label>Frontend-only account</Menu.Label><Menu.Item component={Link} href="/admin/dashboard" leftSection={<UserCircle size={17} />}>Admin dashboard</Menu.Item><Menu.Item leftSection={<SignOut size={17} />} onClick={handleLogout}>Log out</Menu.Item></Menu.Dropdown></Menu></div></header><div className={`adminMobileSidebar ${menuOpen ? "adminMobileSidebarOpen" : ""}`}><div className="adminMobileBrand"><Logo light /></div><AdminSidebar onNavigate={() => setMenuOpen(false)} /></div><main className="adminContent">{children}</main></div></div>; }

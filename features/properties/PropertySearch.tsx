@@ -6,13 +6,13 @@ import { Sliders, SlidersHorizontal } from "@phosphor-icons/react";
 import { useSearchParams } from "next/navigation";
 import { PropertyCard } from "@/components/properties/PropertyCard";
 import { SearchBar } from "@/components/search/SearchBar";
-import { properties } from "@/data/properties";
+import { getPropertyMonthlyFrom, properties } from "@/data/properties";
 
 const PAGE_SIZE = 6;
 type FilterProps = { roomType: string | null; setRoomType: (value: string | null) => void; gender: string | null; setGender: (value: string | null) => void; range: [number, number]; setRange: (value: [number, number]) => void; amenities: string[]; setAmenities: (value: string[]) => void; onReset: () => void };
 
 function Filters({ roomType, setRoomType, gender, setGender, range, setRange, amenities, setAmenities, onReset }: FilterProps) {
-  return <Stack gap="lg"><Group justify="space-between"><Text fw={700}>Filter by</Text><Button variant="subtle" size="compact-sm" color="silong" onClick={onReset}>Clear all</Button></Group><Select label="Room type" placeholder="Any room type" clearable data={["Private room", "Shared room", "Bedspace"]} value={roomType} onChange={setRoomType} /><div><Text size="sm" fw={600} mb="sm">Monthly budget</Text><RangeSlider min={3000} max={20000} step={500} value={range} onChange={setRange} label={(value) => `₱${value.toLocaleString()}`} /><Group justify="space-between" mt="xs"><Text size="xs" c="dimmed">₱3,000</Text><Text size="xs" c="dimmed">₱20,000+</Text></Group></div><Select label="Gender policy" placeholder="Any policy" clearable data={["Any gender", "Female only", "Male only"]} value={gender} onChange={setGender} /><div><Text size="sm" fw={600} mb="sm">Amenities</Text><Checkbox.Group value={amenities} onChange={setAmenities}><Stack gap="xs"><Checkbox value="Wi-Fi" label="Wi-Fi" /><Checkbox value="Air conditioning" label="Air conditioning" /><Checkbox value="Laundry area" label="Laundry area" /><Checkbox value="Study area" label="Study area" /></Stack></Checkbox.Group></div></Stack>;
+  return <Stack gap="lg"><Group justify="space-between"><Text fw={700}>Filter by</Text><Button variant="subtle" size="compact-sm" color="silong" onClick={onReset}>Clear all</Button></Group><Select label="Room type" placeholder="Any room type" clearable data={["Private room", "Shared room", "Bedspace", "Studio unit", "One-bedroom unit"]} value={roomType} onChange={setRoomType} /><div><Text size="sm" fw={600} mb="sm">Monthly budget</Text><RangeSlider min={3000} max={20000} step={500} value={range} onChange={setRange} label={(value) => `₱${value.toLocaleString()}`} /><Group justify="space-between" mt="xs"><Text size="xs" c="dimmed">₱3,000</Text><Text size="xs" c="dimmed">₱20,000+</Text></Group></div><Select label="Gender policy" placeholder="Any policy" clearable data={["Any gender", "Female only", "Male only"]} value={gender} onChange={setGender} /><div><Text size="sm" fw={600} mb="sm">Amenities</Text><Checkbox.Group value={amenities} onChange={setAmenities}><Stack gap="xs"><Checkbox value="Wi-Fi" label="Wi-Fi" /><Checkbox value="Air conditioning" label="Air conditioning" /><Checkbox value="Laundry area" label="Laundry area" /><Checkbox value="Study area" label="Study area" /></Stack></Checkbox.Group></div></Stack>;
 }
 
 export function PropertySearch() {
@@ -35,11 +35,11 @@ export function PropertySearch() {
   const filtered = useMemo(() => properties.filter((property) => {
     const searchableLocation = `${property.city} ${property.barangay} ${property.address}`.toLowerCase();
     const roomMatchesLocation = !queryLocation || searchableLocation.includes(location.toLowerCase());
-    const rooms = property.rooms.filter((room) => (!roomType || room.type === roomType) && (!gender || room.genderPolicy === "Any gender" || room.genderPolicy === gender) && room.price >= range[0] && room.price <= range[1] && amenities.every((amenity) => property.amenities.includes(amenity)));
+    const rooms = property.rooms.filter((room) => room.availableUnits > 0 && (!roomType || room.type === roomType) && (!gender || room.genderPolicy === "Any gender" || room.genderPolicy === gender) && room.price >= range[0] && room.price <= range[1] && amenities.every((amenity) => property.amenities.includes(amenity)));
     return roomMatchesLocation && rooms.length > 0;
   }), [amenities, gender, location, queryLocation, range, roomType]);
 
-  const sorted = useMemo(() => [...filtered].sort((a, b) => sort === "price-low" ? a.monthlyFrom - b.monthlyFrom : 0), [filtered, sort]);
+  const sorted = useMemo(() => [...filtered].sort((a, b) => sort === "price-low" ? getPropertyMonthlyFrom(a) - getPropertyMonthlyFrom(b) : 0), [filtered, sort]);
   const visibleProperties = sorted.slice(0, visibleCount);
   const reset = () => { setRoomType(null); setGender(null); setRange([3000, 20000]); setAmenities([]); setSort("recommended"); };
 

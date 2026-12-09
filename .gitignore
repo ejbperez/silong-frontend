@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local implementation trace
+/PROJECT-IMPLEMENTATION-TRACE.md
+
 # local planning documents
 /Prompt 01 — Silong Frontend Project Initialization.txt
 /plan and goal.txt

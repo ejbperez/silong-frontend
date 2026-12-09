@@ -39,3 +39,11 @@ export const properties: Property[] = [
 ];
 
 export const getProperty = (slug: string) => properties.find((property) => property.slug === slug);
+
+
+export const getPropertyAvailableUnits = (property: Property) => property.rooms.reduce((total, room) => total + room.availableUnits, 0);
+
+export const getPropertyMonthlyFrom = (property: Property) => {
+  const rooms = property.rooms.filter((room) => room.availableUnits > 0);
+  return Math.min(...(rooms.length > 0 ? rooms : property.rooms).map((room) => room.price));
+};

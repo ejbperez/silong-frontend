@@ -141,9 +141,10 @@ features/landlord/
 - Room type, monthly price, capacity, occupants, amenities, gender policy, and availability status.
 - Support private rooms, shared rooms, and bedspaces.
 - Occupancy indicators and no-available-room states.
-- Safe removal/archive interaction for mock records.
+- Safe removal/archive interaction for mock records using an in-app confirmation UI; do not use browser `alert()` or `confirm()` dialogs.
+- Use consistent in-app toast notifications for successful and failed room actions; do not use plain JavaScript alert messages.
 
-**Verification:** Add, edit, and archive mock rooms. Confirm room counts and availability summaries update correctly.
+**Verification:** Add, edit, and archive mock rooms. Confirm room counts and availability summaries update correctly, confirmation feedback is keyboard accessible, and no room workflow uses browser `alert()` or `confirm()` dialogs.
 
 **Commit boundary:** `feat: add landlord room inventory`
 

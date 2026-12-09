@@ -1,11 +1,10 @@
+import { authenticateDemoUser } from "./demoAuth";
 import type { AuthResult, LoginCredentials, RegistrationData } from "./types";
 
-const frontendOnly = (message: string): Promise<AuthResult> =>
-  Promise.resolve({ success: true, message });
+const frontendOnly = (message: string): Promise<AuthResult> => Promise.resolve({ success: true, message });
 
 export function login(credentials: LoginCredentials): Promise<AuthResult> {
-  void credentials;
-  return frontendOnly("The login connection will be added in a future phase.");
+  return Promise.resolve(authenticateDemoUser(credentials.email, credentials.password));
 }
 
 export function registerTenant(data: RegistrationData): Promise<AuthResult> {

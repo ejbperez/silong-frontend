@@ -10,7 +10,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
-  return <header className="siteHeader"><div className="container headerInner"><Logo />
+  return <header className="siteHeader"><div className="container headerInner"><Logo showTagline />
     <nav className="desktopNav" aria-label="Main navigation"><Link href="/properties">Find a place</Link><Link href="#how-it-works">How it works</Link><Link href="#for-landlords">For landlords</Link></nav>
     <Group gap="sm" className="headerActions"><Button component={Link} href="/login" variant="subtle" color="silong" visibleFrom="sm">Log in</Button><Button component={Link} href="/register" variant="outline" color="silong" visibleFrom="sm">Register</Button><Button component={Link} href="/register/landlord" color="silong">List your place</Button></Group>
     <button type="button" className="mobileMenu" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={26} /> : <List size={26} />}</button>

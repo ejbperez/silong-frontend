@@ -1,4 +1,4 @@
-export type UserRole = "tenant" | "landlord" | "admin";
+export type UserRole = "tenant" | "landlord" | "superadmin";
 
 export interface User {
   id?: string;
@@ -31,4 +31,5 @@ export type LandlordRegistrationData = RegistrationData;
 export interface AuthResult {
   success: boolean;
   message: string;
+  user?: User;
 }
